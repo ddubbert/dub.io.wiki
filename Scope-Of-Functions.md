@@ -36,9 +36,33 @@ Obstacles are generated to improve the difficulty and complexity. There are two 
   <img height="300px" src="https://github.com/ddubbert/dub.io/blob/master/images/virusBig.gif" />
 </p>
 
+The second type of Obstacles are Warp-Fields, which are placed in each corner of the board. On collision a player will be warped back into the center. These fields are smaller and because of their position, bigger players cant use them so that smaller players have got an escape route.
+
+<p align="center">
+  <img height="300px" src="https://github.com/ddubbert/dub.io/blob/master/images/warp.gif" />
+</p>
+
 ## Items:
-There might be items which grant special powers for a short period of time. An example would be an item that makes a user indestructible for 5 seconds (like the star in Super Mario).
-Statistics: To enable an overview of the current game state or overall statistics a corresponding service might be added. It could provide a ranking of active players with varying focus points (e.g. most points, longest living, most kills etc.).
+There are also three different types of items which grant special powers for a short period of time. The first type is an immunity Item (a yellow headphone icon to represent "sound immunity"). If this got collected, the player icon changes and he will be immun to collisions with bigger players (he wont die).
+
+<p align="center">
+  <img height="300px" src="https://github.com/ddubbert/dub.io/blob/master/images/invulnerable.gif" />
+</p>
+
+The second type of Items is a grow booster. Once collected, the grow bonus of collecting Food-Nodes is increased (doubled) for a short period of time.
+
+<p align="center">
+  <img height="300px" src="https://github.com/ddubbert/dub.io/blob/master/images/growUp.gif" />
+</p>
+
+The last type of Items is a speed boost, increasing the speed of a player for several seconds.
+
+<p align="center">
+  <img height="300px" src="https://github.com/ddubbert/dub.io/blob/master/images/speedUp.gif" />
+</p>
+
+## Statistics:
+To enable an overview of the current game state or overall statistics a corresponding service was added. Currently it provides a ranking of active players (most points) but it might be extended to focus on varying aspects (e.g. longest living, most kills, most items collected etc.).
 
 ## Synchronisation:
-The game state should be equal for each user. To reduce the impact of different pc specifications most of the processing should be on the server side. There should be a service collecting all necessary game events, building the needed data structures for displaying the game board and serving this structure to all currently active users. Clients should only be concerned about displaying these structures and sending movement directions. Having most of the processing on the server side also has the benefit of reducing the possibilities for mischievous actions of a user / client.
+The game state must be equal for each user. To reduce the impact of different pc specifications most of the processing is done on the server side. There is a service collecting all necessary game events, building the needed data structures for displaying the game board and serving this structure to all currently active users. Clients are only concerned about displaying these structures and sending movement directions. Having most of the processing on the server side also has the benefit of reducing the possibilities for mischievous actions of a user / client.
