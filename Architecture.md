@@ -133,23 +133,33 @@ Actions of services might have an impact on a user. This Topic allows for sendin
 
 ## <a name="services"></a> Services:
 
+### API-Gateway:
+A service that represents the single entry point to all services. It processes all user requests, asks the corresponding services and returns their responses to a client. All services that need to be reached by a client must be known by this Gateway.
+
+### Services connected to the API-Gateway
+
 #### User:
-Provides a way to create a Player-object or to change the direction a player is moving and therefore needs to be connected to the Gateway. It also stores each active player, their size and current position. Periodically it processes player movements and publishes them as a group to the NodePositions-Topic. It needs to know, when players are colliding, to remove the smaller player and add size to the bigger one. It only handles Player collisions. Other collisions are handled by the corresponding services. If those events have an impact on a player, the User service will get notified through the UserEvents topic.
+Provides a way to create a Player-object, to change the direction a player is moving or to notify player deaths and therefore needs to be connected to the Gateway. It also stores each active player, their size, current position, sprites, colors and much more. Periodically it processes player movements and publishes them as a group to the NodePositions-Topic. It needs to know, when players are colliding, to remove the smaller player and add size to the bigger one. It only handles Player collisions. Other collisions are handled by the corresponding services. If those events have an impact on a player, the User service will get notified through the UserEvents topic.
+
+#### Rendering:
+This service is responsible for reading the current Grid from the **GridPositions**-Topic, enhance it to have all needed informations of a game board and publishing that to all active clients. It also needs to be connected to the Gateway to be reachable by clients. It only needs to provide a subscription for rendering updates.
+
+#### Statistics:
+This service is responsible for collecting all the game data and providing statistics for different aspects (like biggest player, longest living player, overall consumed food etc.). First of all it should provide a leaderboard and can be enhanced later. Therefore it reads from the GridPositions-Topic but might need to read from all of the other Topics later for further statistics. It also needs to be connected to the Gateway, where it provides subscriptions for these statistics.
+
+### Worker-Services that are not connected to the API-Gateway:
 
 #### Food:
 The Food service is responsible for generating the food nodes players can consume to grow. It needs to be aware of all currently active food nodes, so that there isn't an endless amount of those active at the same time. Therefore it needs to know when a player consumed food to reproduce the same amount. It only handles Food collisions. When a user consumed food, this service als notifies the User service about how much a user should grow (through the UserEvents-Topic). Every time the Food-Nodes change, it publishes all active Food-Positions as a group to the NodePositions-Topic.
 
 #### Obstacle:
-The Obstacle service is responsible for generating all obstacles on the game board. First, this will be boundaries and safe zones but any other obstacle that might be of interest can be added later. It publishes the obstacle positions as a group to the NodePositions-Topic and handles collisions with those obstacles. If those collisions have an impact on a player, this service will notify the User service through the UserEvents-Topic (e.g. if a player collided with the boundaries and has to be destroyed or if a player is inside of a safe zone and therefore indestructible).
+The Obstacle service is responsible for generating all obstacles on the game board. First, this will be viruses and warp-fields, but any other obstacle that might be of interest can be added later. It publishes the obstacle positions as a group to the NodePositions-Topic and handles collisions with those obstacles. If those collisions have an impact on a player, this service will notify the User service through the UserEvents-Topic (e.g. if a player collided with a virus and has to shrink or be destroyed, or if a player has to be warped to the center).
+
+#### Items:
+The Item service is responsible for generating all items on the game board, which provide different effects on collision. At the moment these are invulnerability, a higher speed and a higher grow factor when eating food. It publishes the item positions as a group to the NodePositions-Topic and handles collisions with those items. If those collisions have an impact on a player, this service will notify the User service through the UserEvents-Topic.
 
 #### NodeCollector:
-This service is supposed to collect all game nodes published by other services to the NodePositions-Topic. Periodically it merges their current state to a unified data structure, that is optimized for collision detection or rendering and publishes these structures to the GridObjects-Topic.
+This service is supposed to collect all game nodes published by other services to the NodePositions-Topic. Periodically it merges their current state to a unified data structure (Grid / Columns-Rows), that is optimized for collision detection or rendering and publishes these structures to the GridObjects-Topic. Therefore it first needs to identify the biggest node, which will either be a player or an obstacle, and then calculate the minimum cell size and grid. It then needs to assign nodes to their corresponding grid cells and create the message for the topic.
 
 #### Collision:
-This service is responsible for detecting collisions between nodes, which it gets through the GridObjects-Topic. Because every game object is a node, this service does not need to know if it is a user, food or an obstacle and can handle all of them at once. If it detects a collision it publishes an event containing the colliding nodes to the Collisions-Topic.
-
-#### Rendering:
-This service is responsible for building the game board and publishing its current state to all active clients. Therefore it needs to know all nodes positions (player-, food, obstacle- nodes), which it gets through the GridObjects-Topic. It also needs to be connected to the Gateway to be reachable by clients.
-
-#### Statistics:
-This service is responsible for collecting all the game data and providing statistics for different aspects (like biggest player, longest living player, overall consumed food etc.). First of all it should provide a leaderboard and can be enhanced later. Therefore it might need to read all of the Events other services provide. It also needs to be connected to the Gateway.
+This service is responsible for detecting collisions between nodes, which it gets through the GridObjects-Topic. Therefore it takes the player nodes as a basis for doing the collision checks. Because every game object is a node, this service does not need to know if those checks happen with another user, food or an obstacle and can handle all of them at once. It also checks for boundary hits. If it detects a collision it publishes an event containing the two colliding nodes to the Collisions-Topic. The first node is always the player that was focused, and the second one the node this player collided with. Food, Obstacle and Item service therefore only need to check if the second node is of their corresponding type and the user services only handles changes to the first node (if both nodes are players) to not do duplicate changes.
