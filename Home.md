@@ -1,0 +1,7 @@
+Here you can find all necessary parts, steps and thoughts that lead to the game as it is, as well as the findings on the way to completing it.
+
+* [First Questions, PoCs & Benchmarks]()
+* [Scope Of Functions]()
+* [Development]()
+* [Architecture]()
+* [Final Thoughts]()
