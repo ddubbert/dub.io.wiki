@@ -14,15 +14,15 @@ Players should be able to move freely around the game field. Allowed directions 
 Collisions between players need to be detected. If players collide, the bigger one "eats" the smaller one and gets a part of the smaller ones points added to his score and therefore grows in size. When the game is up and running, this behaviour can be adjusted so that the destruction of the smaller player happens piecewise (up to a minimum of the initial player size, where he gets eaten entirely). This way a user has more chances to react and doesn't lose all of his progress in 1 second.
 
 <p align="center">
-  <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/playerCollision.gif" />
+  <img height="300px" src="https://github.com/ddubbert/dub.io/blob/master/images/playerCollision.gif" />
 </p>
 
 ## Boundary Collision:
 If a player collides with the walls of the game board, there are two things happening. First, his size is decreased by a predefined factor (like by 75%), second he is teleported to the center of the game board. If the player size is reduced below the initial player size, the corresponding player will be destroyed instead of jumping to the center. A Game Over screen will appear (always a player dies).
 
 <p align="center">
-  <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/boundaries.gif" />
-  <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/gameOver.gif" />
+  <img height="300px" src="https://github.com/ddubbert/dub.io/blob/master/images/boundaries.gif" />
+  <img height="300px" src="https://github.com/ddubbert/dub.io/blob/master/images/gameOver.gif" />
 </p>
  
 ## Food:
@@ -32,8 +32,8 @@ Food needs to be generated and displayed. There has to be a cap of how many Food
 Obstacles are generated to improve the difficulty and complexity. There are two different types of those Obstacles. First there is the Virus. Viruses have varying sizes (between a min and max) and stay for varying timespans (30-60 seconds), before they are respawned at another position. There are always four Viruses on the board, one in each quadrant. Their position inside of these quadrants also vary. Colliding with those has two different effect, depending on the player size. If it is smaller than the Virus, nothing happens and the player can pass through. If the size is bigger, the player size will be reduced by a predefined amount (50%) and he will be teleported to the center of the map. This way, smaller or newer players have a chance to hide and the game wont end (because players will be reseted when they grow to big).
 
 <p align="center">
-  <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/virusSmall.gif" />
-  <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/virusBig.gif" />
+  <img height="300px" src="https://github.com/ddubbert/dub.io/blob/master/images/virusSmall.gif" />
+  <img height="300px" src="https://github.com/ddubbert/dub.io/blob/master/images/virusBig.gif" />
 </p>
 
 ## Items:
