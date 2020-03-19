@@ -1,5 +1,5 @@
-* [Benchmark](#setupsBenchmark)
-* [Findings](#setupsFindings)
+* [Benchmark](#benchmark)
+* [Findings](#findings)
 
 There are a couple of different possibilities for setting up brokers with Kafka. The prototype of this game will depend on a single machine to create all services (it is just a first test), so the best settings should be identified for such a single machine approach. Having multiple partitions allows for more parallelism in processing events, but comes with more replication latency, rebalances and open server files.
 
@@ -9,7 +9,7 @@ Therefore PoCs with different setups should be made. The main aspect should be c
 * **Memory:** 32 GB 2400 MHz DDR4
 * **Storage:** 500GB SSD, One Partition
 
-### <a name="setupsBenchmark"></a> Benchmark:
+### <a name="benchmark"></a> Benchmark:
 Different PoCs have been created and their time for sending and receiving 20000 events with a maximum size of 32-Bytes have been measured (like in a Benchmark). For all of them an average value has been calculated out of 5 tries.
 
 #### Single Broker and Single Consumer: (Partitions 1 & Replica 1)
@@ -123,7 +123,7 @@ Different PoCs have been created and their time for sending and receiving 20000 
     * Average: 5562.8
     * Notes:  Events aren't always ordered the way they should be. Doesn't happen as often as with a single broker.
 
-### <a name="setupsFindings"></a> Findings:
+### <a name="findings"></a> Findings:
 #### Amount Broker:
 Using a single Broker overall had the best performance. Adding more Broker reduced the performance slightly, which can be caused by all of them trying to write and read from the same disk (see [this](https://stackoverflow.com/a/44112565) Stackoverflow comment) and simply having more processes on one machine in general. For a single machine and the creation of a prototype, using a single Broker might be best. If the project will be released, adding more Brokers on different Nodes will be the best option because of reliability. [This](https://engineering.linkedin.com/kafka/benchmarking-apache-kafka-2-million-writes-second-three-cheap-machines) benchmark also notes, that a single broker with a single partition is able to handle 10s of MB/sec, which should be sufficient for this project.
 
