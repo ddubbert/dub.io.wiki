@@ -1,7 +1,7 @@
 The following sections describe the steps in which the program was created. For a lot of steps, important findings and implementation hints are listed as well.
 
-## First Simplistic Setup:
-For a first simplistic setup only the most important services were implemented as a prototype. First of all the User service was created, allowing for the creation of player nodes, changing their movement directions and implementing a subscription for user death. This service can be seen as the basement of this project, because with its creation the setup of a service has been defined. This setup was later used as a template for every other service. The last steps for this service were the implementation of the movement cycle, as well as the publishing of user positions to the NodePositions-Topic every 1/60 of a second (for 60 FPS).
+## First Setup:
+For a first setup only the most important services were implemented as a prototype. First of all the User service was created, allowing for the creation of player nodes, changing their movement directions and implementing a subscription for user death. This service can be seen as the basement of this project, because with its creation the setup of a service has been defined. This setup was later used as a template for every other service. The last steps for this service were the implementation of the movement cycle, as well as the publishing of user positions to the NodePositions-Topic every 1/60 of a second (for 60 FPS).
 
 The second service in this communication chain is the NodeCollector, which is why it was implemented second. Before implementing this, a suiting data structure had to be identified, which allows for fast rendering and collision detection. [QuadTrees](https://de.wikipedia.org/wiki/Quadtree) are the go to way when working with 2D graphics, but for a simple game like this a Column-Row approach would also be sufficient. Because the implementation of the second solution is simpler and therefore faster in a rapid prototype approach, it was chosen. When creating such a Grid, reducing the amount of loops and comparisons is important when aiming for a high frame rate. For that, combining multiple steps into one loop (if possible) was key. Additionally, not all incoming events need to be processed right away (when there are multiple services publishing, message will come in more often than 60 times a second). That is why the reading of messages was decoupled from the processing loop, which in turn runs every 1/60 of a second. After the optimizations addressed before, a frame rate of 60 could easily be achieved. Lastly the publishing of the Grid to the GridPositions-Topic has been added.
 
@@ -9,11 +9,12 @@ The last of these important services for a simple prototype was the Render servi
 
 A thing that came back to mind while testing was, that using console.logs as a way of testing is very inefficient and can distort the frame rate.
 
+## Simple Frontend:
+To test the created services and the liquidity of rendering, a simple frontend has been implemented in a second step. Therefore the way of rendering had to be chosen. Possibilities were using SVGs or a Canvas. SVGs are sufficient for simple animations and they provide much support, as well as performance optimizations. Canvas on the other hand have more flexibility and a greater performance if used correctly, but are harder to control and need more own commitment. Because of the performance benefits, the second way was chosen. As the frontend framework, Vue.js has been used, because it enables an easy and fast UI creation and most of my previous frontend projects were based on that framework.
+The first fronted prototype therefore featured a Canvas showing the whole map, a button to create a player node and listeners for arrow keys to send direction changes. This has been tested with multiple players (other users in the same network as well as multiple browser tabs) and had no problems in reaching the 60 FPS.
 
 
 
-* First user / nodecollector / render
-* simple frontend showing the whole map / add user / directions
 * food service added to check if nodecollector works correctly
 * adjusted frontend to show only parts around user / simple animations pulse and rotate
 * collision detection
