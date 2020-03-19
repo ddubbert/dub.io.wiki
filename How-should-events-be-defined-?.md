@@ -1,3 +1,6 @@
+* [Benchmark](#benchmark)
+* [Findings](#findings)
+
 There are two possibilities:
 
 1.  Send the events for each user by itself.
