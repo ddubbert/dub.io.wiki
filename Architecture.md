@@ -22,10 +22,10 @@ Everything in the game is a node. Services creating such nodes need to publish t
                 type: String, // NodeGroup-Type
                 title: Sting, // Name or Title of node
                 position: {
-                    x: Number,
-                    y: Number,
+                    x: Float,
+                    y: Float,
                 },
-                radius: Number,
+                radius: Float,
                 sprite: String?, // If an image instead of color should be used to display this node (e.g. food, obstacles etc.)
                 color: String?, // Background color of node if no sprite was provided
             }
@@ -40,7 +40,7 @@ After all the different nodes have been merged to a single data structure, this 
 ```jsonc
 {
     value: {
-        cellSize: Number,
+        cellSize: Float,
         rows: [
             {
                 cells: [
@@ -51,10 +51,10 @@ After all the different nodes have been merged to a single data structure, this 
                                 type: String, // NodeGroup-Type
                                 title: String, // Name or Title of node
                                 position: {
-                                    x: Number,
-                                    y: Number,
+                                    x: Float,
+                                    y: Float,
                                 },
-                                radius: Number,
+                                radius: Float,
                                 sprite: String?, // If an image instead of color should be used to display this node (e.g. food, obstacles etc.)
                                 color: String?, // Background color of node if no sprite was provided
                             }
@@ -62,7 +62,24 @@ After all the different nodes have been merged to a single data structure, this 
                     }
                 ]
             }
-        ]
+        ],
+        playerNodes: [
+            {
+                id: String,
+                title: String,
+                position: {
+                    x: Float,
+                    y: Float,
+                },
+                radius: Number,
+                sprite: String?, // If an image instead of color should be used to display this node (e.g. food, obstacles etc.)
+                color: String?, // Background color of node if no sprite was provided
+                gridIndices: {
+                    x: Int, // The column of the Grid the player is in
+                    y: Int, // The row of the Grid the player is in
+                },
+            }
+        ],
     }
 }
 ```
@@ -78,10 +95,10 @@ If a collision was found it needs to be made public to all services. All collisi
             type: String, // NodeGroup-Type
             title: String, // Name or Title of node
             position: {
-                x: Number,
-                y: Number,
+                x: Float,
+                y: Float,
             },
-            radius: Number,
+            radius: Float,
             sprite: String?, // If an image instead of color should be used to display this node (e.g. food, obstacles etc.)
             color: String?, // Background color of node if no sprite was provided
         },
@@ -90,10 +107,10 @@ If a collision was found it needs to be made public to all services. All collisi
             type: String, // NodeGroup-Type
             title: String, // Name or Title of node
             position: {
-                x: Number,
-                y: Number,
+                x: Float,
+                y: Float,
             },
-            radius: Number,
+            radius: Float,
             sprite: String?, // If an image instead of color should be used to display this node (e.g. food, obstacles etc.)
             color: String?, // Background color of node if no sprite was provided
         }],
@@ -112,15 +129,15 @@ Actions of services might have an impact on a user. This Topic allows for sendin
             type: String, // NodeGroup-Type
             title: String, // Name or Title of node
             position: {
-                x: Number,
-                y: Number,
+                x: Float,
+                y: Float,
             },
-            radius: Number,
+            radius: Float,
             sprite: String?, // If an image instead of color should be used to display this node (e.g. food, obstacles etc.)
             color: String?, // Background color of node if no sprite was provided
         },
         event: String, // Something like 'grow' or 'die'
-        value: Number?, // If event needs a second value parameter
+        value: Float?, // If event needs a second value parameter
     }
 }
 ```
