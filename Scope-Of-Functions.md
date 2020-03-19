@@ -7,6 +7,9 @@ Before a player joins the game there are a couple of things he might do. First o
   <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/enterGame.gif" />
 </p>
 
+## Music:
+The game includes a switch for turning on / off a simple background music / beat. When this beat is turned on, player nodes pulsate in a way synchronized to that beat and items with wiggle / rotate in a similar manner.
+
 ## Movement:
 Players should be able to move freely around the game field. Allowed directions should be horizontal and vertical movements, as well as diagonal movements. As an input the arrow keys should be used. For mobile devices there should also be buttons for each direction. Clients should only provide the direction they want to go, while the server / service does all of the math and movement cycles behind it.
 
