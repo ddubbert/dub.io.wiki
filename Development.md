@@ -11,8 +11,20 @@ A thing that came back to mind while testing was, that using console.logs as a w
 
 ## Simple Frontend:
 To test the created services and the liquidity of rendering, a simple frontend has been implemented in a second step. Therefore the way of rendering had to be chosen. Possibilities were using SVGs or a Canvas. SVGs are sufficient for simple animations and they provide much support, as well as performance optimizations. Canvas on the other hand have more flexibility and a greater performance if used correctly, but are harder to control and need more own commitment. Because of the performance benefits, the second way was chosen. As the frontend framework, Vue.js has been used, because it enables an easy and fast UI creation and most of my previous frontend projects were based on that framework.
-The first fronted prototype therefore featured a Canvas showing the whole map, a button to create a player node and listeners for arrow keys to send direction changes. This has been tested with multiple players (other users in the same network as well as multiple browser tabs) and had no problems in reaching the 60 FPS.
+The first fronted prototype therefore featured a Canvas showing the whole map, a button to create a player node and listeners for arrow keys to send direction changes. It also already included a music switch to start the background beat and pulsation of players. This has been tested with multiple players (other users in the same network as well as multiple browser tabs) and had no problems in reaching the 60 FPS.
 
+<p align="center">
+  <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/firstFrontend.png" />
+</p>
+
+## Food Service:
+To test, if the rendering would be fluid with a high mass of nodes, the Food service was implemented next. Implementing this was fast as well, because food nodes are spawned randomly across the map, without checking if there already are nodes on that position (for performance and decoupling reasons). A good side effect was, that the functionality of the NodeCollector could be tested in the same step (because now, multiple types of nodes were generated and needed to be merged). The frontend didn't need to be adjusted, because it simply draws nodes and each object on the board is a node. This has been tested as well and first performance issues were noticeable. To resolve these, the Grid size was reduced, as well as the food node amount and their sizes. This had no impact on the aspect ratio and the available space on the board, but reduced the amount of cells needed and therefore the amount of loop steps to draw and create them. It also reduced the overhead of each message. Later it was obvious, that these performance issues had nothing to do with the service communication, but with wrong methods of rendering the state in the frontend. The sheer amount of cells and nodes were to much for this inefficient frontend code and the frame rate dropped.
+
+<p align="center">
+  <img src="https://github.com/ddubbert/dub.io/blob/master/images/frontendFood.png" />
+</p>
+
+## Frontend adjustments:
 
 
 * food service added to check if nodecollector works correctly
@@ -20,6 +32,7 @@ The first fronted prototype therefore featured a Canvas showing the whole map, a
 * collision detection
 * adjustments to user and food
 * obstacle then items and user
+* Statistics
 * update to all avro event structures to reduce size if possible
 * last gateway
 * backend performance adjustments / as few loops and comparisons as possible
