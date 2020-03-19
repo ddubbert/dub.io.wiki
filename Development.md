@@ -11,7 +11,7 @@ A thing that came back to mind while testing was, that using console.logs as a w
 
 ## Simple Frontend:
 To test the created services and the liquidity of rendering, a simple frontend has been implemented in a second step. Therefore the way of rendering had to be chosen. Possibilities were using SVGs or a Canvas. SVGs are sufficient for simple animations and they provide much support, as well as performance optimizations. Canvas on the other hand have more flexibility and a greater performance if used correctly, but are harder to control and need more own commitment. Because of the performance benefits, the second way was chosen. As the frontend framework, Vue.js has been used, because it enables an easy and fast UI creation and most of my previous frontend projects were based on that framework.
-The first fronted prototype therefore featured a Canvas showing the whole map, a button to create a player node and listeners for arrow keys to send direction changes. It also already included a music switch to start the background beat and pulsation of players. This has been tested with multiple players (other users in the same network as well as multiple browser tabs) and had no problems in reaching the 60 FPS.
+The first fronted prototype therefore featured a Canvas showing the whole map, a button to create a player node and listeners for arrow keys to send direction changes. It also already included a music switch to start the background beat and pulsation of players. This has been tested with multiple players (other users in the same network as well as multiple browser tabs) and had no problems in reaching the 60 FPS. The only problem was, that players seemed to jump backwards from time to time. This had to do with the acknowledgment level of 0 (no acknowledgment), which ended in a mixup of events. This was solved by using an acknowledgment level of 1 (only the leading partition acknowledges) for all producers, which had no impact on the performance.
 
 <p align="center">
   <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/firstFrontend.png" />
@@ -21,20 +21,29 @@ The first fronted prototype therefore featured a Canvas showing the whole map, a
 To test, if the rendering would be fluid with a high mass of nodes, the Food service was implemented next. Implementing this was fast as well, because food nodes are spawned randomly across the map, without checking if there already are nodes on that position (for performance and decoupling reasons). A good side effect was, that the functionality of the NodeCollector could be tested in the same step (because now, multiple types of nodes were generated and needed to be merged). The frontend didn't need to be adjusted, because it simply draws nodes and each object on the board is a node. This has been tested as well and first performance issues were noticeable. To resolve these, the Grid size was reduced, as well as the food node amount and their sizes. This had no impact on the aspect ratio and the available space on the board, but reduced the amount of cells needed and therefore the amount of loop steps to draw and create them. It also reduced the overhead of each message. Later it was obvious, that these performance issues had nothing to do with the service communication, but with wrong methods of rendering the state in the frontend. The sheer amount of cells and nodes were to much for this inefficient frontend code and the frame rate dropped.
 
 <p align="center">
-  <img src="https://github.com/ddubbert/dub.io/blob/master/images/frontendFood.png" />
+  <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/frontendFood.png" />
 </p>
 
-## Frontend adjustments:
+## Frontend Adjustments:
+A second way of increasing the performance of the frontend was to zoom in on the active player node. This way, only the surrounding nodes needed to be drawn on the Canvas, which reduced the load on the frontend. Now, that the player was centred all the time, movements were only visible when other nodes were in range. To solve this problem, a background pattern has been implemented, which moves in the opposite direction of the player. It also has been zoomed in the opposite direction of the player zoom to show the player size and later growth. Additionally, fields for entering a username, selecting a user color and a user sprite have been added, as well as a start position selection when clicking on the Canvas without having an active player object.
 
+<p align="center">
+  <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/zoomIn.png" />
+</p>
 
-* food service added to check if nodecollector works correctly
-* adjusted frontend to show only parts around user / simple animations pulse and rotate
+## Collision Detection:
+
 * collision detection
 * adjustments to user and food
-* obstacle then items and user
+
+## Obstacles & Items
+* user adjustments
+
 * Statistics
+
 * update to all avro event structures to reduce size if possible
 * last gateway
+
 * backend performance adjustments / as few loops and comparisons as possible
 * frontend performance adjustments and images / sprites
 * always tests with other persons in same network (smartphone / router)
