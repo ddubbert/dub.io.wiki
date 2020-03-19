@@ -20,7 +20,7 @@ Everything in the game is a node. Services creating such nodes need to publish t
             {
                 id: String,
                 type: String, // NodeGroup-Type
-                title: Sting, // Name or Title of node
+                title: Sting, // Name or Title of the node
                 position: {
                     x: Float,
                     y: Float,
@@ -49,7 +49,7 @@ After all the different nodes have been merged to a single data structure, this 
                             {
                                 id: String,
                                 type: String, // NodeGroup-Type
-                                title: String, // Name or Title of node
+                                title: String, // Name or Title of the node
                                 position: {
                                     x: Float,
                                     y: Float,
@@ -66,7 +66,7 @@ After all the different nodes have been merged to a single data structure, this 
         playerNodes: [
             {
                 id: String,
-                title: String,
+                title: String, // Name or Title of the node
                 position: {
                     x: Float,
                     y: Float,
@@ -90,29 +90,25 @@ If a collision was found it needs to be made public to all services. All collisi
 ```jsonc
 {
     value: {
-        nodes: [ {
+        collisionNodes: [ {
             id: String,
             type: String, // NodeGroup-Type
-            title: String, // Name or Title of node
+            title: String, // Name or Title of the node
             position: {
                 x: Float,
                 y: Float,
             },
             radius: Float,
-            sprite: String?, // If an image instead of color should be used to display this node (e.g. food, obstacles etc.)
-            color: String?, // Background color of node if no sprite was provided
         },
         {
             id: String,
             type: String, // NodeGroup-Type
-            title: String, // Name or Title of node
+            title: String, // Name or Title of the node
             position: {
                 x: Float,
                 y: Float,
             },
             radius: Float,
-            sprite: String?, // If an image instead of color should be used to display this node (e.g. food, obstacles etc.)
-            color: String?, // Background color of node if no sprite was provided
         }],
     }
 }
@@ -124,20 +120,10 @@ Actions of services might have an impact on a user. This Topic allows for sendin
 ```jsonc
 {
     value: {
-        user: {
-            id: String,
-            type: String, // NodeGroup-Type
-            title: String, // Name or Title of node
-            position: {
-                x: Float,
-                y: Float,
-            },
-            radius: Float,
-            sprite: String?, // If an image instead of color should be used to display this node (e.g. food, obstacles etc.)
-            color: String?, // Background color of node if no sprite was provided
-        },
-        event: String, // Something like 'grow' or 'die'
+        userId: String,
+        event: Enum ['GROW', 'GROW_UP', 'SPEED_UP', 'DESTROY', 'INVULNERABLE', 'POSITION_RESET'],
         value: Float?, // If event needs a second value parameter
+        activeTime: Float?, // If the change only takes effect for a specific time
     }
 }
 ```
