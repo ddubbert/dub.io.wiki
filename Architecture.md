@@ -3,7 +3,9 @@ Which of those services need to provide an API and which wont ? In other words: 
 
 In addition, how many different Events and Topics are needed for connecting the Services? What are their names, how should the corresponding events data structure be, are those events grouped or is each event send as a standalone and what Services are posting to and reading from which Topic?
 
-<img width="1366" alt="Architecture_dub_io" src="https://user-images.githubusercontent.com/5617698/76166478-1f1cf400-615f-11ea-8657-ae49491589c3.png">
+<p align="center">
+  <img width="1366" alt="Architecture_dub_io" src="https://github.com/ddubbert/dub.io/blob/master/images/Architecture_dub_io.png" />
+</p>
 
 ## Topics:
 
