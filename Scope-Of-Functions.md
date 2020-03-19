@@ -18,15 +18,30 @@ Collisions between players need to be detected. If players collide, the bigger o
 </p>
 
 ## Boundary Collision:
-If a player collides with the walls of the game board, he will also be destroyed.
+If a player collides with the walls of the game board, there are two things happening. First, his size is decreased by a predefined factor (like by 75%), second he is teleported to the center of the game board.
 
+<p align="center">
+  <img src="https://github.com/ddubbert/dub.io/blob/master/images/boundaries.gif" />
+</p>
+
+If the player size is reduced below the initial player size, the corresponding player will be destroyed instead of jumping to the center. A Game Over screen will appear (always a player dies).
+
+<p align="center">
+  <img src="https://github.com/ddubbert/dub.io/blob/master/images/gameOver.gif" />
+</p>
+ 
 ## Food:
-Food needs to be generated and displayed. There has to be a cap of how many Food-Objects can be on the game field, depending on its size and maybe the amount of users. Users should be able to pick up these objects to earn points and grow in size.
-
-If a collision with a food-object is detected, the object gets destroyed and the colliding player is awarded some points / size. 
+Food needs to be generated and displayed. There has to be a cap of how many Food-Objects can be on the game field, depending on its size, the amount of users and the amount that can be rendered fluently. If a collision between a player and a food-object is detected, the object gets destroyed and the colliding player is awarded some points / size. Immediately a new Food-Object will be generated at a new random position.
 
 ## Obstacles:
-Obstacles could be generated to improve the difficulty and complexity. Colliding with those may destroy a player.
+Obstacles are generated to improve the difficulty and complexity. There are two different types of those Obstacles. First there is the Virus. Viruses have varying sizes (between a min and max) and stay for varying timespans (30-60 seconds), before they are respawned at another position. There are always four Viruses on the board, one in each quadrant. Their position inside of these quadrants also vary. Colliding with those has two different effect, depending on the player size. If it is smaller than the Virus, nothing happens and the player can pass through. If the size is bigger, the player size will be reduced by a predefined amount (50%) and he will be teleported to the center of the map. This way, smaller or newer players have a chance to hide and the game wont end (because players will be reseted when they grow to big).
+
+<p align="center">
+  <img width="50%" src="https://github.com/ddubbert/dub.io/blob/master/images/virusSmall.gif" />
+  <img width="50%" src="https://github.com/ddubbert/dub.io/blob/master/images/virusSmall.gif" />
+</p>
+
+
 
 ## Items:
 There might be items which grant special powers for a short period of time. An example would be an item that makes a user indestructible for 5 seconds (like the star in Super Mario).
