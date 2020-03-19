@@ -1,3 +1,6 @@
+* [Topics](#topics)
+* [Services](#services)
+
 # What Services and Kafka Topics are needed ?
 Which of those services need to provide an API and which wont ? In other words: Which are only workers and which need to directly be addressed by a client?
 
@@ -7,10 +10,10 @@ In addition, how many different Events and Topics are needed for connecting the 
   <img width="1366" alt="Architecture_dub_io" src="https://github.com/ddubbert/dub.io/blob/master/images/Architecture_dub_io.png" />
 </p>
 
-## Topics:
+## <a name="topics"></a> Topics:
 
 #### NodePositions:
-Everything in the game is a node. Services creating such nodes need to publish them as groups to this Topic. Having a single Topic instead of one for each node type has the advantage of scalability. New game objects can be added easily and merged together inside of this Topic. The data structure will be as follows:
+Everything in the game is a node. Services creating such nodes need to publish them as groups to this Topic. Having a single Topic instead of one for each node type has the advantage of scalability. New game objects can be added easily and merged together inside of this Topic. There is only one service planned to read from this topic, so a single Topic will be used at first. The data structure will be as follows:
 
 ```jsonc
 {
@@ -35,7 +38,7 @@ Everything in the game is a node. Services creating such nodes need to publish t
 ```
 
 #### GridObjects:
-After all the different nodes have been merged to a single data structure, this structure needs to be made available, which happens through this Topic. It always contains the newest state of the game objects.
+After all the different nodes have been merged to a single data structure, this structure needs to be made available, which happens through this Topic. It always contains the newest state of the game objects. A Column-Row structure has been chosen, because it makes rendering only the parts around a player and collision detection much faster. Therefore a cell should also at least be the size of the biggest node, because then in collision detection, only the cell itself and the ones surrounding it need to be tested. For rendering the cell size also will be provided. To make these processes even faster, an additional list of all player nodes will be added, also containing the corresponding grid indices. This topic will be read by multiple consumers, which is why it will start with an amount of 3 partitions, which might be increased down the road.
 
 ```jsonc
 {
@@ -85,7 +88,7 @@ After all the different nodes have been merged to a single data structure, this 
 ```
 
 #### Collisions:
-If a collision was found it needs to be made public to all services. All collisions are therefore published to this Topic. Now each service can select and react to the events that are important for it.
+If a collision was found it needs to be made public to all services. All collisions are therefore published to this Topic. Now each service can select and react to the events that are important for it. To reduce comparisons and load, only player nodes will be checked for collisions with any other node. If a collision was detected, the two colliding nodes are send in one message to the topic. This topic will be read by multiple services (4 at the moment) and therefore starts with a partition count of 4.
 
 ```jsonc
 {
@@ -115,7 +118,7 @@ If a collision was found it needs to be made public to all services. All collisi
 ```
 
 #### UserEvents:
-Actions of services might have an impact on a user. This Topic allows for sending those events to the User service, so that it can integrate changes into the corresponding user data structure (e.g. grow when food got collected or die when boundaries where hit).
+Actions of services might have an impact on a user. This Topic allows for sending those events to the User service, so that it can integrate changes into the corresponding user data structure (e.g. grow when food got collected, reduce size or die when boundaries or viruses where hit, reset position when warps were hit or any item event). Only the User service reads from this topic, so a partition count of 1 will be sufficient at first.
 
 ```jsonc
 {
@@ -128,7 +131,7 @@ Actions of services might have an impact on a user. This Topic allows for sendin
 }
 ```
 
-## Services:
+## <a name="services"></a> Services:
 
 #### User:
 Provides a way to create a Player-object or to change the direction a player is moving and therefore needs to be connected to the Gateway. It also stores each active player, their size and current position. Periodically it processes player movements and publishes them as a group to the NodePositions-Topic. It needs to know, when players are colliding, to remove the smaller player and add size to the bigger one. It only handles Player collisions. Other collisions are handled by the corresponding services. If those events have an impact on a player, the User service will get notified through the UserEvents topic.
