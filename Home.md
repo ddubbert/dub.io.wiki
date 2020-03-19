@@ -1,7 +1,7 @@
 Here you can find all necessary parts, steps and thoughts that lead to the game as it is, as well as the findings on the way to completing it.
 
 * [First Questions, PoCs & Benchmarks](https://github.com/ddubbert/dub.io/wiki/First-Questions,-PoCs-&-Benchmarks)
-* [Scope Of Functions]()
+* [Scope Of Functions](https://github.com/ddubbert/dub.io/wiki/Scope-Of-Functions)
 * [Development]()
 * [Architecture]()
 * [Final Thoughts]()
