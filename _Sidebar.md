@@ -8,8 +8,8 @@
 
 * [Scope Of Functions](https://github.com/ddubbert/dub.io/wiki/Scope-Of-Functions)
 
-* [Development](https://github.com/ddubbert/dub.io/wiki/Development)
-
 * [Architecture](https://github.com/ddubbert/dub.io/wiki/Architecture)
+
+* [Development](https://github.com/ddubbert/dub.io/wiki/Development)
 
 * [Final Thoughts](https://github.com/ddubbert/dub.io/wiki/Final-Thoughts)
