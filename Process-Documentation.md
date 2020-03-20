@@ -7,7 +7,7 @@ The second service in this communication chain is the NodeCollector, which is wh
 
 The last of these important services for a simple prototype was the Render service. This especially has been implemented quit fast, because the setup and communication style has already been tested in both services before this one. The only "logic" needed was providing a subscription endpoint, reading messages from the Kafka stream and forwarding these events to the subscriptions (after small adjustments). Now all services could be started and tested with the help of [GraphQL-Playground](https://github.com/prisma-labs/graphql-playground).
 
-A thing that came back to mind while testing was, that using console.logs as a way of testing is very inefficient and can distort the frame rate.
+A thing that came back to mind while testing was that using console.logs as a way of testing is very inefficient and can distort the frame rate.
 
 ## Simple Frontend:
 To test the created services and the liquidity of rendering, a simple frontend has been implemented in a second step. Therefore the way of rendering had to be chosen. Possibilities were using SVGs or a Canvas. SVGs are sufficient for simple animations and they provide much support, as well as performance optimizations. Canvas on the other hand have more flexibility and a greater performance if used correctly, but are harder to control and need more own commitment. Because of the performance benefits, the second way was chosen. As the frontend framework, Vue.js has been used, because it enables an easy and fast UI creation and most of my previous frontend projects were based on that framework.
