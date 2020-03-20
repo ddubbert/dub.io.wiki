@@ -32,6 +32,9 @@ A second way of increasing the performance of the frontend was to zoom in on the
 </p>
 
 ## Collision Detection:
+Next up the road was the Collision service. Decoupling the Grid generation / Node gathering from collision detection made the speeded up this task just like it did the Rendering. This service only had to go through each of the player nodes and compare it with the nodes of cells that are neighbours of the players cells. Because every node has the shape of a circle, detecting collisions is as easy as to check if the distance between their center points is smaller than the sum of their radiuses. The more players there are, the more load this service has to handle, which is why the architecture has a second benefit. Centrally collecting the nodes enables this service to be replicated to multiple machines. All the replicas can then be in a Kafka Consumer-Group to share the load of those incoming messages. This has not been used yet, because first of all, it has not been needed to reach 60 FPS and secondly there has only been one machine used while developing, so that the usage of replicas would have near to no effect.
+
+
 
 * collision detection
 * adjustments to user and food
