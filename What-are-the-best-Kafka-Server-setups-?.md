@@ -10,7 +10,7 @@ Therefore PoCs with different setups should be made. The main aspect should be c
 * **Storage:** 500GB SSD, One Partition
 
 ### <a name="benchmark"></a> Benchmark:
-Different PoCs have been created and their time for sending and receiving 20000 events with a maximum size of 32-Bytes have been measured (like in a Benchmark). For all of them an average value has been calculated out of 5 tries.
+6 different PoCs have been created and their time for sending and receiving 20000 events with a maximum size of 32-Bytes have been measured (like in a Benchmark). For all of them an average value has been calculated out of 5 tries. The PoCs leading to this benchmark can be found in the [**PoCs/SettingsPoC**](https://github.com/ddubbert/dub.io/tree/master/PoCs/SettingsPoC) folder.
 
 #### Single Broker and Single Consumer: (Partitions 1 & Replica 1)
 *  Acknowledgment -1 (all Partitions):
