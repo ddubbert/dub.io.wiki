@@ -1,5 +1,8 @@
 There are a couple of libraries for using Kafka within Node.js and a decision has to be made between those. In addition there are other technologies needed to build Microservices and APIs which also need to be selected.
 
+#### Frontend:
+As the frontend framework, Vue.js was selected, because it enables an easy and fast UI creation. Other frontend frameworks like React or Angular, or a pure HTML / Javascript approach are only a small amount of other possibilities, but most of my previous frontend projects were based on Vue and the focus should be on learning new architecture paradigms and not new frontend technologies. For rendering the current map, Canvas of SVG solutions are possible. Because of the overall better performance that can be achieved by Canvas objects, this was chosen as the rendering medium.
+
 #### API:
 A decision has to be made between REST and GraphQL. REST has the advantage of being known by more developers, so that such an open source project might be of more use for a wider range. REST also has got a better performance, because GraphQL needs to interpret the body of every request and has overhead in building a response. GraphQL on the other hand has a library that eases the creation of microservices ([Apollo Federation](https://www.apollographql.com/docs/apollo-server/federation/introduction/) and [Apollo Gateway](https://www.apollographql.com/docs/apollo-server/api/apollo-gateway/)) which would be interesting to test. In addition, most of the workload lies on the service side and there are only a hand full of HTTP-Requests needed, so the drawbacks of GraphQL aren't as grave. Therefore GraphQL will be chosen, not least because I want to get a better knowledge of this new technologie.
 
