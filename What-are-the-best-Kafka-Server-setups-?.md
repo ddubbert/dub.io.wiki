@@ -1,6 +1,3 @@
-* [Benchmark](#benchmark)
-* [Findings](#findings)
-
 There are a couple of different possibilities for setting up brokers with Kafka. The prototype of this game will depend on a single machine to create all services (it is just a first test), so the best settings should be identified for such a single machine approach. Having multiple partitions allows for more parallelism in processing events, but comes with more replication latency, rebalances and open server files.
 
 Therefore PoCs with different setups should be made. The main aspect should be comparing the time needed for an equal set of events to be transmitted. Focussed settings should be the amount of brokers, the amount of consumers, the acknowledgment setting of a post (producer), partition amount and the replication amount.  Keep in mind that there is only one machine available, so these tests are only meaningful for a one node setup where the machine has following specs:
@@ -8,6 +5,9 @@ Therefore PoCs with different setups should be made. The main aspect should be c
 * **Processor:** 2,6 GHz 6-Core Intel Core i7
 * **Memory:** 32 GB 2400 MHz DDR4
 * **Storage:** 500GB SSD, One Partition
+
+* [Benchmark](#benchmark)
+* [Findings](#findings)
 
 ### <a name="benchmark"></a> Benchmark:
 Different PoCs have been created and their time for sending and receiving 20000 events with a maximum size of 32-Bytes have been measured (like in a Benchmark). For all of them an average value has been calculated out of 5 tries.
