@@ -43,17 +43,33 @@ The next steps were to implement obstacles and items. Just like with the previou
 </p>
 
 ## Statistics:
-The last service that got implemented was the Statistic service, providing updates of the leaderboard. Therefore this service needed to read message from the GridPositions-Topic, especially the playerNodes-Attribute, to generate such a leaderboard and send it to the client through a WebSocket (GraphQL-Subscription) in predefined intervals. Adjusting the frontend to show this board and listen to its changes concluded the first fully functional version of this project.
+The last service that got implemented was the Statistic service, providing updates of the leaderboard. Therefore this service needed to read message from the GridPositions-Topic, especially the playerNodes-Attribute, to generate such a leaderboard and send it to the client through a WebSocket (GraphQL-Subscription) in predefined intervals. Adjusting the frontend to show this board / listen to its changes and adjusting all sprites concluded the first fully functional version of this project.
+
+<p align="center">
+  <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/newImages.png" />
+</p>
 
 ## Gateway & Schemas:
 Lastly the optional API-Gateway was included as a single entry point to the software. First, [Apollo-Gatway](https://www.apollographql.com/docs/apollo-server/api/apollo-gateway/) and [Apollo-Federation](https://www.apollographql.com/docs/apollo-server/federation/introduction/) were supposed to be used, which unfortunately to this point do not support GraphQL-Subscriptions at all. Because the most important features of this game were based on these Subscriptions, another alternative was chosen. As described in [this](https://www.apollographql.com/docs/graphql-tools/remote-schemas/) article, Remote Schemas were used to realize an API-Gateway with GraphQL. Because all of the other services were based on Apollo-Federation, small tweaks had to be made to each of them as well (mainly changing their Types and Schema generation). Testing this new setup showed no changes to the performance at all.
 Now that all service constellations and communications were clear and tested, the event schemas (avro-schemas) were adjusted to only contain the necessary information and therefore be smaller in size. While doing so, possible future additions were kept in mind, so that the possibilities of new services haven't been reduced at all.
 
 ## Performance:
-The game ran fluently on my own machine, but when testing it with others through a network, their games were laggy. First I thought, the latency would be the problem, but when investigating the problem, it was clear that the frontend was at fault. The frontend couldn't keep up with the steady 60 updates it got from the Backend.
+The game ran fluently on my own machine, but when testing it with others through a network, their games were laggy. First I thought, the latency would be the problem, but when investigating the problem, it was clear that the frontend was at fault. The frontend couldn't keep up with the steady 60 updates it got from the Backend. To increase its performance, several suggestions from [delevopment.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas) and [this](https://www.html5rocks.com/en/tutorials/canvas/performance/) article have been included. Following changes have been made:
 
+* First of all, the image sizes have been reduced to the average size they are shown on the screen to also reduce scaling or shrinking them while drawing.
 
+* Images are now drawn on an offscreen canvas, which is reused every time this image is needed.
 
-* backend performance adjustments / as few loops and comparisons as possible
-* frontend performance adjustments and images / sprites
-* always tests with other persons in same network (smartphone / router)
+* The window.requestAnimationFrame-Method was used instead of a fixed drawing loop, so that the canvas can be rendered in the interval the pc of a user can handle. Additionally, if the browser or tab is in the background, no rendering will be done which reduces the load on a pc.
+
+* Multiple canvas are used for drawing different types of nodes and the background. This way, changes to one canvas does not necessarily mean, the others have to be updated / redrawn as well.
+
+* Alpha / Transparency values were removed to reduce computational effort to calculate them.
+
+* Floating point values have been avoided where possible to avoid sub-pixel rendering. Recalculating every Float value in turn had too much processing effort and reduced the performance.
+
+All of these changes have continuously been tested with multiple users in the same network (Smartphone hotspot or Router) and showed improvements up to thee point, where a nearly constant frame rate of 60 could be achieved (still depending of the pc-specs of a user). There are much more improvements possible, but for a PoC / a first prototype, this was seen as sufficient. The focus of this project was the backend / services side of the application, which without a problem could achieve 60 messages per second (shown in the following image, Sub = Messages per Second, Render = Rendered frames per second).
+
+<p align="center">
+  <img height="100px" src="https://github.com/ddubbert/dub.io/blob/master/images/fps.png" />
+</p>
