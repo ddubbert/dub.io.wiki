@@ -80,6 +80,8 @@ The game ran fluently on my own machine, but when testing it with others through
 
 * Calculations, which beforehand ran every frame, are now depending on the current state. For example: If the state does not change (e.g. the active player is in the same cell and the cell size didn't change), the cells that have to be drawn do not have to be calculated again. Instead, the last calculation can be used.
 
+* Array.forEach loops were replaced by normal for loops, which in most browsers are performed a lot faster.
+
 All of these changes have continuously been tested with multiple users in the same network (Smartphone hotspot or Router) and showed improvements up to thee point, where a nearly constant frame rate of 60 could be achieved (still depending of the pc-specs of a user). There are much more improvements possible, but for a PoC / a first prototype, this was seen as sufficient. The focus of this project was the backend / services side of the application, which without a problem could achieve 60 messages per second (shown in the following image, Sub = Messages per Second, Render = Rendered frames per second).
 
 <p align="center">
