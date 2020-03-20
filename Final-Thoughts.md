@@ -13,8 +13,9 @@ Bundling events has another benefit in that not as many single I/O requests and 
 All of these findings can only be mapped to the usage of Kafka on a single machine. If a more distributed project will be realized, these tests and findings will have to be proven again, even though a lot of them seem to be viable in most cases. The biggest problem when using different machines might be the latency though. Additionally, Kafka provides much more possibilities and settings that might have an impact on the performance and viability for realtime applications. Only a small part of these have been tested and optimized to achieve the goal of 60 FPS in this project. Considering more than these might increase the performance even more. 
 
 ## Can GraphQL be used in such a realtime environment without performance loss?
+In this project, no performance issues have been noticed when using GraphQL-Subscriptions. Subscriptions are based on WebSockets which have a high throughput. Comparing the performance of WebSockets to HTTP, it has a much higher throughput. In [this](https://blog.feathersjs.com/http-vs-websockets-a-performance-comparison-da2533f13a77) comparison, 50 requests via WebSockets (socket.io) took merely 180ms, while the same amount took 5 Seconds with HTTP. Taking these numbers, almost 4000 requests could be made in a single second, which is more than enough for such a realtime application. The only disadvantage when using GraphQL is the additional time needed to interpret and build the requested data structures on the backend. Even though this had no noticeable impact on this project, REST might in special cases still be the better choice because of the reduced processing load of packages that need to be prepared and send.
 
 ## Are microservices and Kafka streams a good alternative for architectures running on a single machine?
 
 ## Was this game a good example for realtime applications in this context?
-
+frotnend problem
