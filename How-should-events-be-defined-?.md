@@ -1,3 +1,6 @@
+* [Benchmark](#benchmark)
+* [Findings](#findings)
+
 There are two possibilities:
 
 1.  Send the events for each user by itself.
@@ -7,9 +10,6 @@ There are two possibilities:
  Events are bigger and might need more transfer time but services are allowed to be stateless, because all the data they need is bundled and served by the event. In addition, Kafka Consumer Groups can be used for scaling without the need of any synchronisation between services for the same task.
 
 The speed of those approaches is the dominant question in such a realtime environment.The game should at least be able to provide Framerate of 30fps (but 60fps would be better). A Proof of Concept should be made for testing each approach before making a decision.
-
-* [Benchmark](#benchmark)
-* [Findings](#findings)
 
 ### <a name="benchmark"></a> Benchmark:
 Different PoCs have been created and their time for sending and receiving 30000 events with different  sizes have been measured (single and grouped events, groups consisting of 1000 events). The amount of 30000 was chosen because it represent the events needed for displaying 1000 users with 30fps. One try also has been with 60000 grouped events (grouped to messages of 1000) to test for 60fps. For all of them an average value has been calculated out of 5 tries. The events are also serialized / compressed with the help of avro-schemas. The sizes before and after compressing are also listed.
