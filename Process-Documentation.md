@@ -32,20 +32,27 @@ A second way of increasing the performance of the frontend was to zoom in on the
 </p>
 
 ## Collision Detection:
-Next up the road was the Collision service. Decoupling the Grid generation / Node gathering from collision detection made the speeded up this task just like it did the Rendering. This service only had to go through each of the player nodes and compare it with the nodes of cells that are neighbours of the players cells. Because every node has the shape of a circle, detecting collisions is as easy as to check if the distance between their center points is smaller than the sum of their radiuses. The more players there are, the more load this service has to handle, which is why the architecture has a second benefit. Centrally collecting the nodes enables this service to be replicated to multiple machines. All the replicas can then be in a Kafka Consumer-Group to share the load of those incoming messages. This has not been used yet, because first of all, it has not been needed to reach 60 FPS and secondly there has only been one machine used while developing, so that the usage of replicas would have near to no effect.
+Next up the road was the Collision service. Decoupling the Grid generation / Node gathering from collision detection made the speeded up this task just like it did the Rendering. This service only had to go through each of the player nodes and compare it with the nodes of cells that are neighbours of the players cells. Because every node has the shape of a circle, detecting collisions is as easy as to check if the distance between their center points is smaller than the sum of their radiuses. The more players there are, the more load this service has to handle, which is why the architecture has a second benefit. Centrally collecting the nodes enables this service to be replicated to multiple machines. All the replicas can then be in a Kafka Consumer-Group to share the load of those incoming messages. This has not been used yet, because first of all, it has not been needed to reach 60 FPS and secondly there has only been one machine used while developing, so that the usage of replicas would have near to no effect. Collisions are published as pairs (the colliding nodes) and not as a group to enable faster reactions of other services and less computation for finding the collisions that are important for the corresponding service.
+After implementing the collisions, the User and Food services where updated as well to react to those events. Now for the first time the game was actually was playable with some logic. In contrast to previous concerns, publishing and reacting to these collisions had no impact on the performance. The fear of having delayed reactions and lag has been groundless because there was none. Part of this is for sure, that everything is running on a single machine which means, there is close to no latency. A second fear was, that all the I/O tasks on the same disk would be too much, which also hasn't been the case (fortunately the machine features a SSD). With that, the fundamental game has been finished and was up and running.
+
+## Obstacles & Items:
+The next steps were to implement obstacles and items. Just like with the previous services, these were easy to integrate because of the decoupling of services and overall flexible architecture. They simply needed some algorithms for generating the nodes and for handling collisions of a player with those nodes. The User service needed to be adjusted as well, to handle the events these services send to the UserEvents-Topic. Again, there were no problems with Kafka communication, but the NodeCollector started to make problems. There still were some unnecessary tasks and loops implemented, which were removed or updated to resolve the problem.
+
+<p align="center">
+  <img height="400px" src="https://github.com/ddubbert/dub.io/blob/master/images/obstacles.png" />
+</p>
+
+## Statistics:
+The last service that got implemented was the Statistic service, providing updates of the leaderboard. Therefore this service needed to read message from the GridPositions-Topic, especially the playerNodes-Attribute, to generate such a leaderboard and send it to the client through a WebSocket (GraphQL-Subscription) in predefined intervals. Adjusting the frontend to show this board and listen to its changes concluded the first fully functional version of this project.
+
+## Gateway & Schemas:
+Lastly the optional API-Gateway was included as a single entry point to the software. First, [Apollo-Gatway](https://www.apollographql.com/docs/apollo-server/api/apollo-gateway/) and [Apollo-Federation](https://www.apollographql.com/docs/apollo-server/federation/introduction/) were supposed to be used, which unfortunately to this point do not support GraphQL-Subscriptions at all. Because the most important features of this game were based on these Subscriptions, another alternative was chosen. As described in [this](https://www.apollographql.com/docs/graphql-tools/remote-schemas/) article, Remote Schemas were used to realize an API-Gateway with GraphQL. Because all of the other services were based on Apollo-Federation, small tweaks had to be made to each of them as well (mainly changing their Types and Schema generation). Testing this new setup showed no changes to the performance at all.
+Now that all service constellations and communications were clear and tested, the event schemas (avro-schemas) were adjusted to only contain the necessary information and therefore be smaller in size. While doing so, possible future additions were kept in mind, so that the possibilities of new services haven't been reduced at all.
+
+## Performance:
+The game ran fluently on my own machine, but when testing it with others through a network, their games were laggy. First I thought, the latency would be the problem, but when investigating the problem, it was clear that the frontend was at fault. The frontend couldn't keep up with the steady 60 updates it got from the Backend.
 
 
-
-* collision detection
-* adjustments to user and food
-
-## Obstacles & Items
-* user adjustments
-
-* Statistics
-
-* update to all avro event structures to reduce size if possible
-* last gateway
 
 * backend performance adjustments / as few loops and comparisons as possible
 * frontend performance adjustments and images / sprites
